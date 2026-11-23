@@ -1,0 +1,92 @@
+/* 컬러 팔레트 디자인 시스템.md 의 CSS 변수 */
+:root {
+  /* Primary Colors */
+  --color-primary: #0070cc;
+  --color-primary-light: #3fa9f5;
+  --color-primary-dark: #003791;
+
+  /* Secondary Colors */
+  --color-secondary: #4a2e9c;
+  --color-accent: #ffc800;
+
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #141414;
+  --color-bg-footer: #0045a6;
+  --color-bg-gradient-start: #4a2e9c;
+  --color-bg-gradient-end: #1b1b4f;
+
+  /* Text Colors */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-muted: #8a8a8a;
+  --color-text-on-dark: #ffffff;
+
+  /* Border Colors */
+  --color-border: #e5e5e5;
+  --color-border-active: #0070cc;
+  --color-border-on-dark: rgba(255, 255, 255, 0.3);
+
+  /* Interactive Colors */
+  --color-button-primary: #0070cc;
+  --color-button-hover: #003791;
+  --color-link: #0070cc;
+  --color-link-hover: #003791;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #141414;
+    --color-bg-secondary: #000000;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b3b3b3;
+    --color-text-muted: #8a8a8a;
+    --color-border: #333333;
+    --color-link: #3fa9f5;
+    --color-link-hover: #8fd0ff;
+    --color-button-primary: #0070cc;
+    --color-button-hover: #3fa9f5;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: #4a4a4a;
+    --color-border: #1a1a1a;
+  }
+}
+
+/* CSS 초기화 */
+* {
+  box-sizing: border-box;
+}
+
+/* HTML, Body 초기화 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Root 앱 컨테이너 설정 */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
