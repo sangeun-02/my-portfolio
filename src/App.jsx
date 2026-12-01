@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import Header from './components/common/header.jsx';
@@ -18,6 +18,13 @@ const PAGE_FALLBACK = (
 
 /** 라우팅 구조: / (Home), /about (About Me), /projects (Projects), /projects/:projectId (상세) */
 function App() {
+  const { pathname } = useLocation();
+
+  /** 페이지를 옮기면 맨 위부터 보여줍니다. (Home 의 '더 보기' 처럼 아래에서 이동하는 경우) */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />

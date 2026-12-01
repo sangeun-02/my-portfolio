@@ -28,6 +28,18 @@ function ProjectDetail({ project }) {
           <Box sx={{ color: 'text.secondary' }}>기여도 · {project.contribution}</Box>
         )}
         <TechStackList techStack={project.tech_stack} />
+        {project.highlights.length > 0 && (
+          <Box>
+            <Typography component="h2" sx={{ fontSize: '1.1rem', fontWeight: 700, mb: 1 }}>
+              주요 기능
+            </Typography>
+            <Box component="ul" sx={{ m: 0, pl: 2.5, lineHeight: 1.8, wordBreak: 'keep-all' }}>
+              {project.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </Box>
+          </Box>
+        )}
         <ProjectLinks demoUrl={project.detail_url} githubUrl={project.github_url} />
       </CardContent>
     </Card>

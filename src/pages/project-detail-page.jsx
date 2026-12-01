@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -25,10 +24,6 @@ function ProjectDetailPage() {
     onSwipeLeft: () => next && navigate(`/projects/${next.id}`),
     onSwipeRight: () => (previous ? navigate(`/projects/${previous.id}`) : navigate('/projects')),
   });
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [projectId]);
 
   return (
     <Box

@@ -9,7 +9,7 @@ async function requestProjects() {
 
   const { data, error } = await supabase
     .from('projects')
-    .select('id, title, description, tech_stack, detail_url, thumbnail_url, github_url, contribution')
+    .select('id, title, description, tech_stack, detail_url, thumbnail_url, github_url, contribution, highlights')
     .eq('is_published', true)
     .order('sort_order', { ascending: true })
     .order('id', { ascending: true });
