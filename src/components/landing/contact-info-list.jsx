@@ -35,7 +35,7 @@ function ContactInfoList({ contact }) {
       label: '위치',
       text: contact.location,
     },
-  ];
+  ].filter(({ text }) => text);
 
   return (
     <Box
@@ -61,9 +61,7 @@ function ContactInfoList({ contact }) {
                 {text}
               </Link>
             ) : (
-              <Box component="span" sx={{ color: text ? 'text.primary' : 'text.secondary' }}>
-                {text || `${label} 준비 중`}
-              </Box>
+              text
             )}
           </Box>
         </Box>

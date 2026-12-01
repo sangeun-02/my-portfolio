@@ -32,9 +32,8 @@ function PagePlaceholder({ title, description }) {
           variant="outlined"
           sx={{
             textAlign: 'center',
-            borderRadius: 3,
+            borderRadius: 1.5,
             borderColor: 'var(--color-border)',
-            borderTop: '4px solid var(--color-primary)',
             bgcolor: 'var(--color-bg-primary)',
           }}
         >

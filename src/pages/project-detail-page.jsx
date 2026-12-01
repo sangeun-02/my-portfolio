@@ -49,7 +49,7 @@ function ProjectDetailPage() {
           </>
         ) : (
           <Box sx={{ py: 6, textAlign: 'center', color: 'var(--color-text-secondary)' }}>
-            프로젝트를 찾을 수 없어요.
+            프로젝트를 찾을 수 없습니다.
           </Box>
         )}
       </Container>

@@ -12,22 +12,19 @@ function ProjectsPage() {
   return (
     <Box sx={{ width: '100%', flexGrow: 1, py: { xs: 4, md: 8 }, px: { xs: 2, md: 3 } }}>
       <Container maxWidth="md" disableGutters>
-        <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 5 } }}>
+        <Box sx={{ mb: 3 }}>
           <Typography
             variant="h2"
             component="h1"
-            sx={{ fontSize: { xs: '2rem', md: '3rem' }, color: 'var(--color-text-primary)' }}
+            sx={{ fontSize: { xs: '1.5rem', md: '2rem' }, color: 'var(--color-text-primary)' }}
           >
             Projects
-          </Typography>
-          <Typography sx={{ mt: 1, color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>
-            직접 만들고 배포한 작업들이에요.
           </Typography>
           <Box
             sx={{ display: 'none', mt: 1, fontSize: '0.8rem', color: 'var(--color-text-secondary)',
               '@media (pointer: coarse)': { display: 'block' } }}
           >
-            카드를 왼쪽으로 밀면 상세 화면이 열려요.
+            카드를 왼쪽으로 밀면 상세 화면이 열립니다.
           </Box>
         </Box>
 
@@ -37,7 +34,7 @@ function ProjectsPage() {
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             {projects.length === 0 && (
               <Box sx={{ textAlign: 'center', color: 'var(--color-text-secondary)' }}>
-                아직 공개된 프로젝트가 없어요.
+                공개된 프로젝트가 없습니다.
               </Box>
             )}
             {projects.map((project, index) => (

@@ -5,9 +5,8 @@ function HeroSection() {
   return (
     <SectionBlock
       id="hero"
-      label="01 · HERO"
       title="Hero"
-      description="여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다."
+      description="준비 중입니다."
       background="linear-gradient(180deg, var(--color-primary-dark) 0%, var(--color-primary) 100%)"
       isDark
     />

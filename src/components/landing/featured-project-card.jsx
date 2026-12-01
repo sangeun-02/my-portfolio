@@ -17,7 +17,7 @@ import ProjectThumbnail from '../ui/project-thumbnail.jsx';
  */
 function FeaturedProjectCard({ project }) {
   return (
-    <Card sx={{ height: '100%', borderRadius: 3, bgcolor: 'background.paper', color: 'text.primary' }}>
+    <Card variant="outlined" sx={{ height: '100%', borderRadius: 1.5, bgcolor: 'background.paper', color: 'text.primary' }}>
       <CardActionArea component={Link} to={`/projects/${project.id}`} sx={{ height: '100%' }}>
         <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
           <ProjectThumbnail thumbnailUrl={project.thumbnail_url} title={project.title} />

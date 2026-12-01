@@ -11,21 +11,20 @@ const CARD_SX = {
   display: 'grid',
   gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: '240px minmax(0, 1fr)', md: '360px minmax(0, 1fr)' },
   alignItems: 'center',
-  borderRadius: 3,
+  borderRadius: 1.5,
   bgcolor: 'background.paper',
   color: 'text.primary',
   touchAction: 'pan-y pinch-zoom',
-  transition: 'transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
+  transition: 'transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease',
   /* 터치 기기에서 호버 상태가 남지 않도록 마우스가 있을 때만 적용합니다. */
   '@media (hover: hover)': {
     '&:hover': {
-      transform: 'scale(1.02)',
+      transform: 'scale(1.01)',
       bgcolor: '#f0f7ff',
       borderColor: 'primary.main',
-      boxShadow: '0 12px 32px rgba(0, 55, 145, 0.16)',
     },
     '&:hover .project-card__title': { color: 'primary.main' },
-    '&:hover .project-thumbnail__image': { transform: 'scale(1.05)' },
+    '&:hover .project-thumbnail__image': { transform: 'scale(1.03)' },
   },
   '@media (prefers-reduced-motion: reduce)': {
     transition: 'none',
@@ -68,7 +67,7 @@ function ProjectListCard({ project, isPriority = false }) {
           </Typography>
           {project.contribution && (
             <Box component="span" sx={{ fontSize: '0.85rem', color: 'text.secondary' }}>
-              기여도 · {project.contribution}
+              {project.contribution}
             </Box>
           )}
         </Box>

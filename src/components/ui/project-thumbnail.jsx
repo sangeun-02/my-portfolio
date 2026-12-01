@@ -27,7 +27,7 @@ function ProjectThumbnail({ thumbnailUrl, title, isPriority = false }) {
       )}
       {status === 'error' ? (
         <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', color: 'text.secondary' }}>
-          미리보기를 불러오지 못했어요
+          미리보기를 불러오지 못했습니다
         </Box>
       ) : (
         <Box

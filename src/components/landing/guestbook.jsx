@@ -16,7 +16,7 @@ function Guestbook() {
 
   return (
     <Box className="guestbook">
-      <Typography component="h3" variant="h6" sx={{ fontWeight: 700, mb: 2, textAlign: 'center' }}>
+      <Typography component="h3" variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
         방명록
       </Typography>
       <GuestbookForm onSubmit={addEntry} />

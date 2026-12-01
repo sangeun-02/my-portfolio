@@ -52,7 +52,7 @@ function GuestbookForm({ onSubmit }) {
     if (isSaved) setValues(INITIAL_VALUES);
     setResult(
       isSaved
-        ? { severity: 'success', text: '방명록이 등록되었습니다. 감사합니다!' }
+        ? { severity: 'success', text: '등록되었습니다.' }
         : { severity: 'error', text: '등록에 실패했습니다. 잠시 후 다시 시도해주세요.' },
     );
   };
@@ -87,7 +87,7 @@ function GuestbookForm({ onSubmit }) {
           value={values.email}
           onChange={handleChange}
           error={Boolean(errors.email)}
-          helperText={errors.email || '공개되지 않아요.'}
+          helperText={errors.email || '공개되지 않습니다.'}
           slotProps={{ htmlInput: { maxLength: EMAIL_MAX_LENGTH } }}
         />
       </Box>

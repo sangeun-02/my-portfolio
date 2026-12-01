@@ -37,7 +37,7 @@ function GuestbookList({ entries, isLoading, errorMessage = '' }) {
       {errorMessage && <Alert severity="warning">{errorMessage}</Alert>}
       {!errorMessage && entries.length === 0 && (
         <Box sx={{ py: 4, textAlign: 'center', color: 'text.secondary' }}>
-          아직 방명록이 없어요. 첫 번째 글을 남겨주세요!
+          아직 작성된 글이 없습니다.
         </Box>
       )}
       <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>

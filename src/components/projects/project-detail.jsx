@@ -17,7 +17,7 @@ import TechStackList from '../ui/tech-stack-list.jsx';
  */
 function ProjectDetail({ project }) {
   return (
-    <Card component="article" variant="outlined" sx={{ borderRadius: 3, bgcolor: 'background.paper', color: 'text.primary' }}>
+    <Card component="article" variant="outlined" sx={{ borderRadius: 1.5, bgcolor: 'background.paper', color: 'text.primary' }}>
       <ProjectThumbnail thumbnailUrl={project.thumbnail_url} title={project.title} isPriority />
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: { xs: 2, md: 4 } }}>
         <Typography component="h1" sx={{ fontSize: { xs: '1.75rem', md: '2.25rem' }, fontWeight: 800 }}>
@@ -25,7 +25,7 @@ function ProjectDetail({ project }) {
         </Typography>
         <Typography sx={{ lineHeight: 1.6, wordBreak: 'keep-all' }}>{project.description}</Typography>
         {project.contribution && (
-          <Box sx={{ color: 'text.secondary' }}>기여도 · {project.contribution}</Box>
+          <Box sx={{ color: 'text.secondary' }}>{project.contribution}</Box>
         )}
         <TechStackList techStack={project.tech_stack} />
         {project.highlights.length > 0 && (
