@@ -1,21 +1,35 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 import Header from './components/common/header.jsx';
 import HomePage from './pages/home-page.jsx';
-import AboutPage from './pages/about-page.jsx';
-import ProjectsPage from './pages/projects-page.jsx';
 
-/** 라우팅 구조: / (Home), /about (About Me), /projects (Projects) */
+/** 첫 화면(Home)에 필요 없는 페이지는 방문할 때 불러옵니다. */
+const AboutPage = lazy(() => import('./pages/about-page.jsx'));
+const ProjectsPage = lazy(() => import('./pages/projects-page.jsx'));
+const ProjectDetailPage = lazy(() => import('./pages/project-detail-page.jsx'));
+
+const PAGE_FALLBACK = (
+  <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+    <CircularProgress aria-label="화면 불러오는 중" />
+  </Box>
+);
+
+/** 라우팅 구조: / (Home), /about (About Me), /projects (Projects), /projects/:projectId (상세) */
 function App() {
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />
       <Box component="main" sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-        </Routes>
+        <Suspense fallback={PAGE_FALLBACK}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+          </Routes>
+        </Suspense>
       </Box>
     </Box>
   );

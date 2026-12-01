@@ -47,7 +47,7 @@ function Header() {
               key={to}
               component={NavLink}
               to={to}
-              end
+              end={to === '/'}
               sx={{
                 minHeight: 44,
                 color: 'var(--color-text-on-dark)',
