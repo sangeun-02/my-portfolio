@@ -1,0 +1,63 @@
+.flip-card {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.flip-card__inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.flip-card[aria-pressed='true'] .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* 두 면을 같은 칸에 겹쳐, 긴 쪽 글에 맞춰 높이가 늘어나게 합니다. */
+.flip-card__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-text-primary);
+  border-radius: 20px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+}
+
+.flip-card__face--back {
+  background: var(--color-text-primary);
+  color: var(--color-text-on-dark);
+  transform: rotateY(180deg);
+}
+
+.flip-card__title {
+  font: 800 24px / 1.2 var(--font-display);
+}
+
+.flip-card__hint {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__inner {
+    transition: none;
+  }
+}

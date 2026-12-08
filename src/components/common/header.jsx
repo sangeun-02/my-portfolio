@@ -1,9 +1,10 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import { PROFILE } from '../../utils/profile-content.js';
 
 const MENUS = [
   { label: 'Home', to: '/' },
@@ -27,7 +28,7 @@ function Header() {
       <Toolbar
         sx={{
           width: '100%',
-          maxWidth: 900,
+          maxWidth: 1200,
           mx: 'auto',
           px: { xs: 2, md: 3 },
           justifyContent: 'space-between',
@@ -35,10 +36,11 @@ function Header() {
       >
         <Typography
           variant="h6"
-          component="div"
-          sx={{ fontWeight: 800, color: 'var(--color-text-on-dark)', display: { xs: 'none', sm: 'block' } }}
+          component={Link}
+          to="/"
+          sx={{ fontWeight: 800, color: 'var(--color-text-on-dark)', textDecoration: 'none', display: { xs: 'none', sm: 'block' } }}
         >
-          My Portfolio
+          {PROFILE.name}
         </Typography>
 
         <Box component="nav" sx={{ display: 'flex', gap: { xs: 0.5, md: 1 } }}>
@@ -55,7 +57,7 @@ function Header() {
                 borderBottom: '3px solid transparent',
                 borderRadius: 0,
                 '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.08)' },
-                '&.active': { borderBottomColor: 'var(--color-accent)', fontWeight: 700 },
+                '&.active': { borderBottomColor: 'var(--color-point)', fontWeight: 700 },
               }}
             >
               {label}

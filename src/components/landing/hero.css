@@ -1,0 +1,130 @@
+/* 헤더(MUI Toolbar) 높이와 같게 맞춥니다: 세로 56, 가로 48, 600px 이상 64 + 아래 선 1 */
+.hero {
+  --header-height: 57px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  padding: 40px max(20px, 5vw) 28px;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-text-on-dark);
+}
+
+@media (orientation: landscape) {
+  .hero {
+    --header-height: 49px;
+  }
+}
+
+@media (min-width: 600px) {
+  .hero {
+    --header-height: 65px;
+  }
+}
+
+.hero__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero__who {
+  margin: 0 0 20px;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  animation: hero-fade 0.6s 0.4s both;
+}
+
+.hero__who span {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-point);
+  font-weight: 400;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font: 800 clamp(28px, 8.4vw, 150px) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* 줄마다 아래에서 올라옵니다. */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.hero__line > span {
+  display: block;
+  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero__line:nth-child(2) > span {
+  animation-delay: 0.15s;
+}
+
+.hero__sub {
+  position: relative;
+  z-index: 1;
+  max-width: 30em;
+  margin: 24px 0 0;
+  word-break: keep-all;
+  animation: hero-fade 0.6s 0.7s both;
+}
+
+.hero__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-on-dark);
+  font-size: 14px;
+}
+
+.hero__meta p {
+  margin: 0;
+}
+
+.hero__scroll {
+  font-family: var(--font-display);
+}
+
+.hero__meta p:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--color-point);
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__who,
+  .hero__line > span,
+  .hero__sub {
+    animation: none;
+  }
+}

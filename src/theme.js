@@ -6,25 +6,13 @@
  */
 const theme = createTheme({
   palette: {
-    primary: {
-      main: '#0070cc',
-      light: '#3fa9f5',
-      dark: '#003791',
-      contrastText: '#ffffff',
-    },
-    secondary: {
-      main: '#4a2e9c',
-      contrastText: '#ffffff',
-    },
-    warning: {
-      main: '#ffc800',
-      contrastText: '#1a1a1a',
-    },
+    primary: { main: '#191919', dark: '#090a0c', contrastText: '#ffffff' },
+    secondary: { main: '#f4281f', contrastText: '#ffffff' },
   },
   typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-    h1: { fontWeight: 800, lineHeight: 1.2 },
-    h2: { fontWeight: 700, lineHeight: 1.3 },
+    fontFamily: 'var(--font-body)',
+    h1: { fontFamily: 'var(--font-display)', fontWeight: 800, lineHeight: 1.1 },
+    h2: { fontFamily: 'var(--font-display)', fontWeight: 800, lineHeight: 1.1 },
     body1: { lineHeight: 1.6 },
   },
   spacing: 8,

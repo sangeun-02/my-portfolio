@@ -1,0 +1,119 @@
+/* 화면이 열리는 원의 반지름. 부드럽게 변하도록 길이 값으로 등록합니다. */
+@property --intro-hole {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.intro {
+  --track: min(70vw, 640px);
+  --travel: 2.6s;
+  --ease: cubic-bezier(0.7, 0, 0.25, 1);
+  --hole: radial-gradient(
+    circle at calc(50% + var(--track) / 2) 50%,
+    transparent var(--intro-hole),
+    #000 calc(var(--intro-hole) + 1px)
+  );
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* 헤더(1100)보다 위 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 열리는 원의 가장자리에 3px 레드 선이 남습니다. */
+  background: radial-gradient(
+    circle at calc(50% + var(--track) / 2) 50%,
+    var(--color-point) calc(var(--intro-hole) + 3px),
+    var(--color-ink) calc(var(--intro-hole) + 4px)
+  );
+  cursor: pointer;
+  -webkit-mask-image: var(--hole);
+  mask-image: var(--hole);
+  transition:
+    --intro-hole 0.7s cubic-bezier(0.6, 0, 0.3, 1),
+    opacity 0.2s 0.5s;
+}
+
+.intro.is-leaving {
+  --intro-hole: 150vmax;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 양 끝이 사라지는 아주 가는 선 */
+.intro__track {
+  position: relative;
+  width: var(--track);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-on-dark) 20%, var(--color-border-on-dark) 80%, transparent);
+}
+
+.intro__dot,
+.intro__echo,
+.intro__ring {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+}
+
+/* 빨라질 때 옆으로 늘어났다가 도착하면 다시 둥글어집니다. */
+.intro__dot {
+  background: var(--color-point);
+  box-shadow: 0 0 24px 4px rgba(244, 40, 31, 0.45);
+  animation:
+    intro-move var(--travel) var(--ease) both,
+    intro-stretch var(--travel) var(--ease) both;
+}
+
+/* 뒤로 갈수록 늦게, 작고 흐리게 따라옵니다. */
+.intro__echo {
+  background: var(--color-point);
+  opacity: calc(0.5 - var(--step) * 0.08);
+  scale: calc(1 - var(--step) * 0.12);
+  animation: intro-move var(--travel) var(--ease) calc(var(--step) * 55ms) both;
+}
+
+/* 도착하면 한 번 퍼지는 고리 */
+.intro__ring {
+  border: 1px solid var(--color-point);
+  opacity: 0;
+  animation: intro-ring 0.7s ease-out calc(var(--travel) - 0.15s);
+}
+
+@keyframes intro-move {
+  from {
+    left: 0;
+  }
+}
+
+@keyframes intro-stretch {
+  50% {
+    transform: scale(2.4, 0.6);
+  }
+}
+
+@keyframes intro-ring {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+/* 로딩 화면이 걷히기 전까지 */
+html[data-intro] {
+  overflow: hidden;
+}
+
+html[data-intro] .hero__who,
+html[data-intro] .hero__line > span,
+html[data-intro] .hero__sub {
+  animation-play-state: paused;
+}

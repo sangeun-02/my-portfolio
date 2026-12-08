@@ -1,58 +1,36 @@
 /* 컬러 팔레트 디자인 시스템.md 의 CSS 변수 */
 :root {
-  /* Primary Colors */
-  --color-primary: #0070cc;
-  --color-primary-light: #3fa9f5;
-  --color-primary-dark: #003791;
+  /* 기본 색 */
+  --color-ink: #090a0c;
+  --color-point: #f4281f;
+  --color-surface: #f5f5f5;
 
-  /* Secondary Colors */
-  --color-secondary: #4a2e9c;
-  --color-accent: #ffc800;
-
-  /* Background Colors */
+  /* 배경 */
   --color-bg-primary: #ffffff;
-  --color-bg-secondary: #141414;
-  --color-bg-footer: #0045a6;
-  --color-bg-gradient-start: #4a2e9c;
-  --color-bg-gradient-end: #1b1b4f;
+  --color-bg-secondary: var(--color-ink);
 
-  /* Text Colors */
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #6b6b6b;
-  --color-text-muted: #8a8a8a;
+  /* 글자 */
+  --color-text-primary: #191919;
+  --color-text-secondary: #666666;
   --color-text-on-dark: #ffffff;
 
-  /* Border Colors */
-  --color-border: #e5e5e5;
-  --color-border-active: #0070cc;
-  --color-border-on-dark: rgba(255, 255, 255, 0.3);
+  /* 선 */
+  --color-border: #e9e9e9;
+  --color-border-on-dark: rgba(255, 255, 255, 0.2);
 
-  /* Interactive Colors */
-  --color-button-primary: #0070cc;
-  --color-button-hover: #003791;
-  --color-link: #0070cc;
-  --color-link-hover: #003791;
-}
+  /* 링크 */
+  --color-link: #191919;
+  --color-link-hover: #090a0c;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg-primary: #141414;
-    --color-bg-secondary: #000000;
-    --color-text-primary: #ffffff;
-    --color-text-secondary: #b3b3b3;
-    --color-text-muted: #8a8a8a;
-    --color-border: #333333;
-    --color-link: #3fa9f5;
-    --color-link-hover: #8fd0ff;
-    --color-button-primary: #0070cc;
-    --color-button-hover: #3fa9f5;
-  }
+  /* 폰트 */
+  --font-display: 'Archivo', 'Pretendard Variable', sans-serif;
+  --font-body: 'Pretendard Variable', 'Pretendard', sans-serif;
 }
 
 @media (prefers-contrast: more) {
   :root {
     --color-text-secondary: #4a4a4a;
-    --color-border: #1a1a1a;
+    --color-border: #191919;
   }
 }
 
@@ -78,15 +56,16 @@ body {
   flex-direction: column;
 }
 
-a {
+/* :where 는 우선순위가 0 이라, 버튼과 메뉴가 정한 글자색을 덮어쓰지 않습니다. */
+:where(a) {
   color: var(--color-link);
 }
 
-a:hover {
+:where(a:hover) {
   color: var(--color-link-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary-light);
+  outline: 2px solid var(--color-point);
   outline-offset: 2px;
 }

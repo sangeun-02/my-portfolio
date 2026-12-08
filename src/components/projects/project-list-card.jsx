@@ -20,7 +20,7 @@ const CARD_SX = {
   '@media (hover: hover)': {
     '&:hover': {
       transform: 'scale(1.01)',
-      bgcolor: '#f0f7ff',
+      bgcolor: 'var(--color-surface)',
       borderColor: 'primary.main',
     },
     '&:hover .project-card__title': { color: 'primary.main' },

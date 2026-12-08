@@ -17,7 +17,7 @@ function ProjectStatus({ isLoading, onRetry }) {
   if (isLoading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-        <CircularProgress aria-label="프로젝트 불러오는 중" />
+        <CircularProgress color="inherit" aria-label="프로젝트 불러오는 중" />
       </Box>
     );
   }

@@ -9,6 +9,27 @@ const THUMBNAIL_BASE = 'https://image.thum.io/get/';
  */
 const THUMBNAIL_OPTIONS = 'maxAge/24/width/800/crop/675/noanimate/';
 
-export function getThumbnailUrl(thumbnailUrl) {
-  return thumbnailUrl.replace(THUMBNAIL_BASE, `${THUMBNAIL_BASE}${THUMBNAIL_OPTIONS}`);
+export function getThumbnailUrl(thumbnailUrl, title) {
+  return getLocalImageUrl(title) ?? thumbnailUrl.replace(THUMBNAIL_BASE, `${THUMBNAIL_BASE}${THUMBNAIL_OPTIONS}`);
+}
+
+/** 전체 화면 쇼케이스용 큰 썸네일 (1920×1080) */
+const LARGE_OPTIONS = 'maxAge/24/viewportWidth/1920/width/1920/crop/1080/noanimate/';
+
+/**
+ * 직접 캡처해 둔 쇼케이스 이미지 (public/showcase/, 로딩 완료 후 촬영, 이모지 제거)
+ * 자동 촬영은 로딩 중인 화면이 찍혀서, 여기에 있는 프로젝트는 이 이미지를 씁니다.
+ */
+const SHOWCASE_IMAGES = {
+  'ps-station': 'showcase/ps-station.jpg',
+  easyvices: 'showcase/easyvices.jpg',
+};
+
+function getLocalImageUrl(title) {
+  const local = SHOWCASE_IMAGES[title];
+  return local ? `${import.meta.env.BASE_URL}${local}` : null;
+}
+
+export function getShowcaseImageUrl({ title, thumbnail_url: thumbnailUrl }) {
+  return getLocalImageUrl(title) ?? thumbnailUrl.replace(THUMBNAIL_BASE, `${THUMBNAIL_BASE}${LARGE_OPTIONS}`);
 }

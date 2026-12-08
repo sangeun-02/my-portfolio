@@ -3,17 +3,18 @@ import Container from '@mui/material/Container';
 import SectionHeading from './section-heading.jsx';
 
 /**
- * 전체 너비 배경 위에 제목과 설명을 보여주는 섹션 블록
+ * 전체 너비 배경 위에 제목과 내용을 보여주는 섹션 블록
  *
  * Props:
  * @param {string} id - 섹션 id (앵커용) [Required]
  * @param {string} title - 섹션 제목 [Required]
- * @param {string} description - 섹션 설명 문구 [Required]
+ * @param {string} description - 섹션 설명 문구 [Optional, 기본값: '']
  * @param {string} background - 섹션 배경 (CSS 값) [Optional, 기본값: 'var(--color-bg-primary)']
- * @param {boolean} isDark - 어두운 배경 여부 (true 이면 흰 글씨 사용) [Optional, 기본값: false]
+ * @param {boolean} isDark - 어두운 배경 여부 [Optional, 기본값: false]
+ * @param {ReactNode} children - 제목 아래 내용 [Optional]
  *
  * Example usage:
- * <SectionBlock id="hero" title="Hero" description="..." isDark background="..." />
+ * <SectionBlock id="about" title="About">...</SectionBlock>
  */
 function SectionBlock({
   id,
@@ -21,6 +22,7 @@ function SectionBlock({
   description,
   background = 'var(--color-bg-primary)',
   isDark = false,
+  children,
 }) {
   return (
     <Box
@@ -28,16 +30,14 @@ function SectionBlock({
       id={id}
       sx={{
         width: '100%',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
         background,
-        py: { xs: 6, md: 10 },
-        px: { xs: 2, md: 3 },
+        color: isDark ? 'var(--color-text-on-dark)' : 'var(--color-text-primary)',
+        py: { xs: 8, md: 14 },
       }}
     >
-      <Container maxWidth="md" disableGutters>
+      <Container maxWidth="lg">
         <SectionHeading title={title} description={description} isDark={isDark} />
+        {children}
       </Container>
     </Box>
   );

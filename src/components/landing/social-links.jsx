@@ -1,11 +1,9 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import GitHubIcon from '@mui/icons-material/GitHub';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
 const SOCIALS = [
-  { key: 'github', label: 'GitHub', Icon: GitHubIcon },
   { key: 'instagram', label: 'Instagram', Icon: InstagramIcon },
   { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon },
 ];
@@ -14,7 +12,7 @@ const SOCIALS = [
  * 동그란 SNS 아이콘 버튼 목록 (주소가 있는 항목만 표시)
  *
  * Props:
- * @param {object} contact - SNS 주소 정보 (github, instagram, linkedin) [Required]
+ * @param {object} contact - SNS 주소 정보 (instagram, linkedin) [Required]
  *
  * Example usage:
  * <SocialLinks contact={ CONTACT_INFO } />

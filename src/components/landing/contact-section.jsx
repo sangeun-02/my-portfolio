@@ -6,6 +6,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import { CONTACT_INFO } from '../../utils/contact-info.js';
 import SectionHeading from '../ui/section-heading.jsx';
+import StayTime from '../ui/stay-time.jsx';
 import ContactInfoList from './contact-info-list.jsx';
 import SocialLinks from './social-links.jsx';
 
@@ -16,7 +17,7 @@ const Guestbook = lazy(() => import('./guestbook.jsx'));
 const CARD_SX = { borderRadius: 1.5, bgcolor: 'background.paper', color: 'text.primary' };
 const CARD_CONTENT_SX = { px: { xs: 2, md: 6 }, py: { xs: 3, md: 4 } };
 
-/** Home 의 Contact 섹션 (블루 푸터 배경): 연락처(위) → 방명록(아래) */
+/** Home 의 Contact 섹션 (어두운 배경): 연락처(위) → 방명록(아래) */
 function ContactSection() {
   return (
     <Box
@@ -26,13 +27,23 @@ function ContactSection() {
         width: '100%',
         display: 'flex',
         justifyContent: 'center',
-        background: 'var(--color-bg-footer)',
+        background: 'var(--color-ink)',
         py: { xs: 6, md: 10 },
         px: { xs: 2, md: 3 },
       }}
     >
-      <Container maxWidth="md" disableGutters>
+      <Container maxWidth="lg" disableGutters>
         <SectionHeading title="Contact" description="연락이나 의견은 방명록에 남겨 주세요." isDark />
+
+        <Box
+          component="p"
+          sx={{ m: 0, mb: 4, color: 'var(--color-text-on-dark)', fontSize: 'clamp(1.25rem, 3vw, 2rem)', fontWeight: 800, wordBreak: 'keep-all' }}
+        >
+          <Box component="span" sx={{ color: 'var(--color-point)' }}>
+            <StayTime />
+          </Box>{' '}
+          동안 머물러 주셨네요.
+        </Box>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Card variant="outlined" sx={CARD_SX}>

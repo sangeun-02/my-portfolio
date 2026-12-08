@@ -1,0 +1,44 @@
+/* 바깥 상자는 위치만 옮기고, 모양은 ::before 가 맡습니다. 크기가 변해도 중심이 유지됩니다. */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1900; /* 헤더와 팝업보다 위, 로딩 화면(2000)보다 아래 */
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--color-point);
+  border-radius: 50%;
+  background: var(--color-point);
+  box-shadow: 0 0 16px 2px rgba(244, 40, 31, 0.35);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* 누를 수 있는 곳: 글자를 가리지 않게 속이 비치는 고리 */
+.cursor-dot.is-link::before {
+  width: 48px;
+  height: 48px;
+  background: rgba(244, 40, 31, 0.12);
+}
+
+/* 로딩 화면이 보이는 동안에는 숨깁니다. */
+html[data-intro] .cursor-dot {
+  opacity: 0;
+}

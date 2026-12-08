@@ -33,7 +33,7 @@ function ProjectThumbnail({ thumbnailUrl, title, isPriority = false }) {
         <Box
           component="img"
           className="project-thumbnail__image"
-          src={getThumbnailUrl(thumbnailUrl)}
+          src={getThumbnailUrl(thumbnailUrl, title)}
           alt={`${title} 사이트 미리보기`}
           width={800}
           height={450}
