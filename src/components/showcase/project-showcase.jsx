@@ -21,21 +21,19 @@ const MAX_FEATURED = 4;
  */
 function ProjectShowcase() {
   const { projects, isLoading, hasError, retry } = useProjects();
-  const isNarrow = useMediaQuery('(max-width: 570px)', { noSsr: true });
   const isReduced = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
 
   const featured = useMemo(() => projects.slice(0, MAX_FEATURED), [projects]);
-  const isStack = isNarrow || isReduced;
 
   /* 데이터가 늦게 도착하면 스크롤 위치를 다시 계산합니다. */
   useEffect(() => {
     ScrollTrigger.refresh();
-  }, [featured, isStack]);
+  }, [featured, isReduced]);
 
   if (isLoading || hasError) return <ProjectStatus isLoading={isLoading} onRetry={retry} />;
   if (projects.length === 0) return <p className="sc-empty">공개된 프로젝트가 없습니다.</p>;
 
-  if (isStack) return <CardStack projects={featured} isStatic={isReduced} />;
+  if (isReduced) return <CardStack projects={featured} />;
 
   return (
     <div className="sc-stage">

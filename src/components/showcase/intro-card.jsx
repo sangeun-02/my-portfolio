@@ -6,6 +6,8 @@ import CoverFace from './cover-face.jsx';
 import ProjectCaption from './project-caption.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
+/* 휴대폰 주소창이 접히고 펴질 때마다 스크롤 위치를 다시 계산하지 않습니다. */
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** 화면 폭 구간별 스크롤 설정 (레퍼런스와 동일) */
 const RANGES = [
@@ -21,6 +23,11 @@ const RANGES = [
   },
   {
     query: '(min-width: 571px) and (max-width: 820px)',
+    enter: { start: '-=10% top', end: '+=50%', fade: 1, rise: 0.5 },
+    spin: { end: '+=200%', scrub: 0.5, expandAt: '<' },
+  },
+  {
+    query: '(max-width: 570px)',
     enter: { start: '-=10% top', end: '+=50%', fade: 1, rise: 0.5 },
     spin: { end: '+=200%', scrub: 0.5, expandAt: '<' },
   },
@@ -119,7 +126,7 @@ function IntroCard({ project, hasNext }) {
      * 다음 전환이 있으면 캔버스가 화면 위에 닿는 순간 넘겨주고,
      * 없으면 구간 끝에 카드를 내려놓아 자연스럽게 위로 올라가게 합니다.
      */
-    media.add('(min-width: 571px)', () => {
+    media.add('all', () => {
       const update = (self) => {
         const isPast = self.progress === 1;
         card.classList.toggle('is-hidden', !self.isActive && !(isPast && !hasNext));
