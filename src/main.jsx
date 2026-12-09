@@ -7,6 +7,7 @@ import '@fontsource/archivo/400.css';
 import '@fontsource/archivo/800.css';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import App from './App.jsx';
+import PortfolioProvider from './context/portfolio-provider.jsx';
 import theme from './theme.js';
 import './index.css';
 
@@ -16,7 +17,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <HashRouter>
-        <App />
+        <PortfolioProvider>
+          <App />
+        </PortfolioProvider>
       </HashRouter>
     </ThemeProvider>
   </React.StrictMode>,

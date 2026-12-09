@@ -4,14 +4,14 @@ import SkillSection from '../components/landing/skill-section.jsx';
 import ProjectsSection from '../components/landing/projects-section.jsx';
 import ContactSection from '../components/landing/contact-section.jsx';
 
-/** Home 페이지: Hero → About Me → Skill Tree → Projects → Contact */
+/** Home 페이지: Hero → Projects → About Me → Skill → Contact */
 function HomePage() {
   return (
     <>
       <HeroSection />
+      <ProjectsSection />
       <AboutSection />
       <SkillSection />
-      <ProjectsSection />
       <ContactSection />
     </>
   );

@@ -6,7 +6,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import { CONTACT_INFO } from '../../utils/contact-info.js';
 import SectionHeading from '../ui/section-heading.jsx';
-import StayTime from '../ui/stay-time.jsx';
 import ContactInfoList from './contact-info-list.jsx';
 import SocialLinks from './social-links.jsx';
 
@@ -33,17 +32,7 @@ function ContactSection() {
       }}
     >
       <Container maxWidth="lg" disableGutters>
-        <SectionHeading title="Contact" description="연락이나 의견은 방명록에 남겨 주세요." isDark />
-
-        <Box
-          component="p"
-          sx={{ m: 0, mb: 4, color: 'var(--color-text-on-dark)', fontSize: 'clamp(1.25rem, 3vw, 2rem)', fontWeight: 800, wordBreak: 'keep-all' }}
-        >
-          <Box component="span" sx={{ color: 'var(--color-point)' }}>
-            <StayTime />
-          </Box>{' '}
-          동안 머물러 주셨네요.
-        </Box>
+        <SectionHeading title="Contact" description="의견은 방명록에 남겨 주세요." isDark />
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Card variant="outlined" sx={CARD_SX}>

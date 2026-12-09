@@ -13,6 +13,12 @@ export function getThumbnailUrl(thumbnailUrl, title) {
   return getLocalImageUrl(title) ?? thumbnailUrl.replace(THUMBNAIL_BASE, `${THUMBNAIL_BASE}${THUMBNAIL_OPTIONS}`);
 }
 
+/** 직접 캡처한 이미지는 800px 판을 함께 제공해, 작은 칸에서는 작은 파일을 받게 합니다. */
+export function getThumbnailSrcSet(title) {
+  const large = getLocalImageUrl(title);
+  return large ? `${large.replace('.webp', '-800.webp')} 800w, ${large} 1920w` : undefined;
+}
+
 /** 전체 화면 쇼케이스용 큰 썸네일 (1920×1080) */
 const LARGE_OPTIONS = 'maxAge/24/viewportWidth/1920/width/1920/crop/1080/noanimate/';
 
@@ -21,8 +27,8 @@ const LARGE_OPTIONS = 'maxAge/24/viewportWidth/1920/width/1920/crop/1080/noanima
  * 자동 촬영은 로딩 중인 화면이 찍혀서, 여기에 있는 프로젝트는 이 이미지를 씁니다.
  */
 const SHOWCASE_IMAGES = {
-  'ps-station': 'showcase/ps-station.jpg',
-  easyvices: 'showcase/easyvices.jpg',
+  'ps-station': 'showcase/ps-station.webp',
+  easyvices: 'showcase/easyvices.webp',
 };
 
 function getLocalImageUrl(title) {

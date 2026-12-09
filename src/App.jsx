@@ -13,6 +13,7 @@ import 'lenis/dist/lenis.css';
 const AboutPage = lazy(() => import('./pages/about-page.jsx'));
 const ProjectsPage = lazy(() => import('./pages/projects-page.jsx'));
 const ProjectDetailPage = lazy(() => import('./pages/project-detail-page.jsx'));
+const NotFoundPage = lazy(() => import('./pages/not-found-page.jsx'));
 
 const PAGE_FALLBACK = (
   <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
@@ -39,6 +40,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </Box>

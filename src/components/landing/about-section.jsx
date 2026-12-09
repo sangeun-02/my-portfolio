@@ -1,63 +1,41 @@
+import { Link } from 'react-router-dom';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { PROFILE } from '../../utils/profile-content.js';
-import FlipCard from '../ui/flip-card.jsx';
+import { usePortfolio } from '../../context/portfolio-context.js';
+import ProfileCard from '../about/profile-card.jsx';
 import SectionBlock from '../ui/section-block.jsx';
 
-const LABEL_SX = { fontFamily: 'var(--font-display)', fontSize: '0.875rem', mb: 1.5 };
+const CLAMP_SX = {
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 3,
+  overflow: 'hidden',
+  wordBreak: 'keep-all',
+  overflowWrap: 'anywhere',
+};
 
-/** Home 의 About 섹션: 가치관 → 시작 계기 → 취미 → 목표 */
+/** Home 의 About 섹션: 소개 글 요약 + 프로필 카드 */
 function AboutSection() {
-  const { value, story, hobbies, goal } = PROFILE.about;
+  const { basicInfo, content } = usePortfolio().getHomeData();
 
   return (
     <SectionBlock id="about" title="About">
-      <Typography
-        component="p"
-        sx={{ fontSize: 'clamp(1.75rem, 4.5vw, 3.5rem)', fontWeight: 800, lineHeight: 1.35, wordBreak: 'keep-all', maxWidth: '16em' }}
-      >
-        {value}
-      </Typography>
-
-      {story && (
-        <Box sx={{ mt: { xs: 6, md: 10 }, display: 'grid', gridTemplateColumns: { md: '1fr 2fr' }, gap: 2 }}>
-          <Typography component="h3" sx={LABEL_SX}>
-            START
-          </Typography>
-          <Typography sx={{ whiteSpace: 'pre-line', wordBreak: 'keep-all' }}>{story}</Typography>
-        </Box>
-      )}
-
-      <Box sx={{ mt: { xs: 6, md: 10 } }}>
-        <Typography component="h3" sx={LABEL_SX}>
-          OFF THE SCREEN
-        </Typography>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: 2 }}>
-          {hobbies.map(({ name, link }) => (
-            <FlipCard
-              key={name}
-              front={
-                <>
-                  <span className="flip-card__title">{name}</span>
-                  <span className="flip-card__hint">눌러서 뒤집기</span>
-                </>
-              }
-              back={
-                <>
-                  <span className="flip-card__hint">{name}에서 배운 것</span>
-                  <span>{link}</span>
-                </>
-              }
-            />
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' }, gap: 6, alignItems: 'start' }}>
+        <Box>
+          {content.map(({ id, title, summary }) => (
+            <Box key={id} sx={{ mb: 5 }}>
+              <Typography component="h3" sx={{ fontWeight: 700, mb: 1 }}>
+                {title}
+              </Typography>
+              <Typography sx={CLAMP_SX}>{summary}</Typography>
+            </Box>
           ))}
+          <Button component={Link} to="/about" variant="contained">
+            더 알아보기
+          </Button>
         </Box>
-      </Box>
-
-      <Box sx={{ mt: { xs: 6, md: 10 }, display: 'grid', gridTemplateColumns: { md: '1fr 2fr' }, gap: 2 }}>
-        <Typography component="h3" sx={LABEL_SX}>
-          NEXT
-        </Typography>
-        <Typography sx={{ wordBreak: 'keep-all' }}>{goal}</Typography>
+        <ProfileCard basicInfo={basicInfo} isCompact />
       </Box>
     </SectionBlock>
   );

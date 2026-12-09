@@ -1,40 +1,31 @@
+import { Link } from 'react-router-dom';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { PROFILE } from '../../utils/profile-content.js';
-import FlipCard from '../ui/flip-card.jsx';
+import { usePortfolio } from '../../context/portfolio-context.js';
 import SectionBlock from '../ui/section-block.jsx';
+import SkillIcon from '../ui/skill-icon.jsx';
 
-/** Home 의 Skill 섹션: 누르면 하는 일과 수준이 보이는 카드 */
+/** Home 의 Skill 섹션: 대표 스킬 4개 */
 function SkillSection() {
+  const { skills } = usePortfolio().getHomeData();
+
   return (
     <SectionBlock id="skills" title="Skill" background="var(--color-surface)">
       <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(5, minmax(0, 1fr))' },
-          gap: 2,
-        }}
+        component="ul"
+        sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' }, gap: 2 }}
       >
-        {PROFILE.skills.map(({ name, work, level }) => (
-          <FlipCard
-            key={name}
-            front={
-              <>
-                <span className="flip-card__title">{name}</span>
-              </>
-            }
-            back={
-              <>
-                <span>{work}</span>
-                <span className="flip-card__title">{level}</span>
-              </>
-            }
-          />
+        {skills.map(({ id, icon, name }) => (
+          <Box component="li" key={id} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 4, px: 1, bgcolor: 'var(--color-bg-primary)' }}>
+            <SkillIcon icon={icon} size={48} />
+            <Typography sx={{ fontWeight: 700, textAlign: 'center', overflowWrap: 'anywhere' }}>{name}</Typography>
+          </Box>
         ))}
       </Box>
-      <Typography sx={{ mt: 3, fontSize: '0.875rem', color: 'var(--color-text-secondary)', wordBreak: 'keep-all' }}>
-        카드를 누르면 하는 일과 수준이 보입니다. {PROFILE.skillLevelNote}
-      </Typography>
+      <Button component={Link} to="/about" variant="outlined" sx={{ mt: 4 }}>
+        전체 스킬 보기
+      </Button>
     </SectionBlock>
   );
 }

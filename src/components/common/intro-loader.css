@@ -112,8 +112,6 @@ html[data-intro] {
   overflow: hidden;
 }
 
-html[data-intro] .hero__who,
-html[data-intro] .hero__line > span,
-html[data-intro] .hero__sub {
+html[data-intro] .hero * {
   animation-play-state: paused;
 }

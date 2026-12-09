@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './intro-loader.css';
 
 /** 원이 끝까지 간 뒤 화면을 걷는 시각 (intro-loader.css 의 애니메이션 시간과 같게) */
@@ -25,7 +26,11 @@ function IntroLoader() {
     if (phase !== 'play') return undefined;
 
     document.documentElement.dataset.intro = '';
-    return () => delete document.documentElement.dataset.intro;
+    return () => {
+      delete document.documentElement.dataset.intro;
+      /* 숨겼던 스크롤바가 돌아오면 화면 폭이 줄어드므로, 스크롤 연출의 크기를 다시 잽니다. */
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
   }, [phase]);
 
   useEffect(() => {

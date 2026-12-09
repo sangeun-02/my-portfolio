@@ -56,6 +56,7 @@ function ContactInfoList({ contact }) {
               <Link
                 href={href}
                 underline="hover"
+                sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
                 {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
               >
                 {text}

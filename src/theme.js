@@ -17,6 +17,12 @@ const theme = createTheme({
   },
   spacing: 8,
   components: {
+    /* 모든 버튼은 알약 모양, 누르는 높이는 44px 이상 */
+    MuiButton: {
+      styleOverrides: {
+        root: { borderRadius: 999, minHeight: 44, paddingInline: 20 },
+      },
+    },
     MuiCssBaseline: {
       styleOverrides: {
         body: {

@@ -11,14 +11,14 @@ const SCENES = {
     devices: [
       {
         kind: 'browser',
-        shot: 'showcase/ps-station.jpg',
+        shot: 'showcase/ps-station.webp',
         wide: { x: 0.72, y: 0.45, s: 0.48, r: -3 },
         tall: { x: 0.48, y: 0.335, s: 0.86, r: -4 },
         delay: 0,
       },
       {
         kind: 'phone',
-        shot: 'showcase/ps-station-m0.jpg',
+        shot: 'showcase/ps-station-m0.webp',
         wide: { x: 0.885, y: 0.59, s: 0.56, r: 7 },
         tall: { x: 0.73, y: 0.44, s: 0.39, r: 8 },
         delay: 0.25,
@@ -30,21 +30,21 @@ const SCENES = {
     devices: [
       {
         kind: 'phone',
-        shot: 'showcase/easyvices-m1.jpg',
+        shot: 'showcase/easyvices-m1.webp',
         wide: { x: 0.59, y: 0.52, s: 0.58, r: -9 },
         tall: { x: 0.23, y: 0.39, s: 0.43, r: -10 },
         delay: 0.2,
       },
       {
         kind: 'phone',
-        shot: 'showcase/easyvices-m2.jpg',
+        shot: 'showcase/easyvices-m2.webp',
         wide: { x: 0.875, y: 0.45, s: 0.58, r: 9 },
         tall: { x: 0.77, y: 0.35, s: 0.43, r: 10 },
         delay: 0.3,
       },
       {
         kind: 'phone',
-        shot: 'showcase/easyvices-m0.jpg',
+        shot: 'showcase/easyvices-m0.webp',
         wide: { x: 0.735, y: 0.48, s: 0.74, r: 0 },
         tall: { x: 0.5, y: 0.37, s: 0.5, r: 0 },
         delay: 0,

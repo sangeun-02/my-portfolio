@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
-import { getThumbnailUrl } from '../../utils/get-thumbnail-url.js';
+import { getThumbnailSrcSet, getThumbnailUrl } from '../../utils/get-thumbnail-url.js';
 
 /**
  * 16:9 프로젝트 썸네일 (로딩 중 스켈레톤, 실패 시 안내 문구)
@@ -10,11 +10,12 @@ import { getThumbnailUrl } from '../../utils/get-thumbnail-url.js';
  * @param {string} thumbnailUrl - DB 의 thumbnail_url [Required]
  * @param {string} title - 프로젝트 이름 (대체 텍스트용) [Required]
  * @param {boolean} isPriority - 첫 화면 이미지라 바로 불러올지 여부 [Optional, 기본값: false]
+ * @param {string} sizes - 화면에서 차지하는 폭 [Optional, 기본값: 카드 목록 기준]
  *
  * Example usage:
  * <ProjectThumbnail thumbnailUrl={ project.thumbnail_url } title={ project.title } isPriority />
  */
-function ProjectThumbnail({ thumbnailUrl, title, isPriority = false }) {
+function ProjectThumbnail({ thumbnailUrl, title, isPriority = false, sizes = '(min-width: 900px) 330px, (min-width: 600px) 240px, 100vw' }) {
   const [status, setStatus] = useState('loading');
 
   return (
@@ -33,6 +34,8 @@ function ProjectThumbnail({ thumbnailUrl, title, isPriority = false }) {
         <Box
           component="img"
           className="project-thumbnail__image"
+          sizes={sizes}
+          srcSet={getThumbnailSrcSet(title)}
           src={getThumbnailUrl(thumbnailUrl, title)}
           alt={`${title} 사이트 미리보기`}
           width={800}

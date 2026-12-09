@@ -38,7 +38,18 @@ function Header() {
           variant="h6"
           component={Link}
           to="/"
-          sx={{ fontWeight: 800, color: 'var(--color-text-on-dark)', textDecoration: 'none', display: { xs: 'none', sm: 'block' } }}
+          sx={{
+            fontWeight: 800,
+            color: 'var(--color-text-on-dark)',
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: 44,
+            minWidth: 44,
+            fontSize: { xs: '0.875rem', sm: '1.25rem' },
+            lineHeight: 1.3,
+            whiteSpace: 'nowrap',
+          }}
         >
           {PROFILE.name}
         </Typography>
@@ -52,6 +63,8 @@ function Header() {
               end={to === '/'}
               sx={{
                 minHeight: 44,
+                minWidth: 0,
+                px: { xs: 0.75, sm: 1 },
                 color: 'var(--color-text-on-dark)',
                 fontWeight: 500,
                 borderBottom: '3px solid transparent',

@@ -18,7 +18,7 @@ import TechStackList from '../ui/tech-stack-list.jsx';
 function ProjectDetail({ project }) {
   return (
     <Card component="article" variant="outlined" sx={{ borderRadius: 1.5, bgcolor: 'background.paper', color: 'text.primary' }}>
-      <ProjectThumbnail thumbnailUrl={project.thumbnail_url} title={project.title} isPriority />
+      <ProjectThumbnail thumbnailUrl={project.thumbnail_url} title={project.title} isPriority sizes="(min-width: 900px) 900px, 100vw" />
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: { xs: 2, md: 4 } }}>
         <Typography component="h1" sx={{ fontSize: { xs: '1.75rem', md: '2.25rem' }, fontWeight: 800 }}>
           {project.title}
